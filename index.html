@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT-Referat - Mitarbeiter des Monats</title>
+    <meta name="description" content="Offizielles Voting für den Mitarbeiter des Monats im IT-Referat.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="background-overlay"></div>
+
+    <main class="app-container">
+        <header>
+            <h1>IT-Referat</h1>
+            <h2>Mitarbeiter des Monats</h2>
+            <div id="current-date" class="date-display">Lade Datum...</div>
+        </header>
+
+        <!-- Phase: WAITING -->
+        <section id="phase-waiting" class="phase hidden">
+            <div class="glass-card center">
+                <h3>Vorbereitungsphase</h3>
+                <p>Das nächste Voting startet bald.</p>
+                <div class="countdown-container">
+                    <div class="countdown-item">
+                        <span id="days">00</span>
+                        <label>Tage</label>
+                    </div>
+                    <div class="countdown-item">
+                        <span id="hours">00</span>
+                        <label>Std</label>
+                    </div>
+                    <div class="countdown-item">
+                        <span id="minutes">00</span>
+                        <label>Min</label>
+                    </div>
+                    <div class="countdown-item">
+                        <span id="seconds">00</span>
+                        <label>Sek</label>
+                    </div>
+                </div>
+                <p class="hint">Voting ist immer an den letzten 3 Tagen des Monats möglich.</p>
+            </div>
+        </section>
+
+        <!-- Phase: VOTING -->
+        <section id="phase-voting" class="phase hidden">
+            <div class="intro-text">
+                <h3>Abstimmungsphase</h3>
+                <p>Wähle die Person, die diesen Monat die beste Arbeit geleistet hat. (1 Stimme möglich)</p>
+            </div>
+
+            <div id="candidates-grid" class="candidates-grid">
+                <!-- Candidates injected via JS -->
+            </div>
+
+            <div id="already-voted-msg" class="glass-card hidden">
+                <p>Vielen Dank! Deine Stimme wurde bereits gezählt. Die Ergebnisse werden Anfang nächsten Monats bekannt
+                    gegeben.</p>
+            </div>
+        </section>
+
+        <!-- Phase: RESULT -->
+        <section id="phase-result" class="phase hidden">
+            <div class="glass-card winner-announcement">
+                <h3>🏆 Mitarbeiter des Monats</h3>
+                <h4 id="winner-name">Lade Gewinner...</h4>
+                <p>Herzlichen Glückwunsch!</p>
+            </div>
+
+            <div id="results-list" class="results-container">
+                <!-- Percentage bars injected via JS -->
+            </div>
+
+            <p class="hint">Das nächste Voting startet am Ende diesen Monats.</p>
+        </section>
+
+        <footer>
+            <p>&copy; 2026 IT-Referat | Interne Abstimmung</p>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

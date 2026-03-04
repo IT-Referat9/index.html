@@ -1,0 +1,267 @@
+:root {
+    --bg-dark: #020617;
+    --it-cyan: #06b6d4;
+    --it-blue: #3b82f6;
+    --it-blue-dark: #1e3a8a;
+    --text-light: #f8fafc;
+    --text-muted: #94a3b8;
+    --glass-bg: rgba(15, 23, 42, 0.6);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --winner-gold: #fbbf24;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 2rem 1rem;
+    overflow-x: hidden;
+}
+
+.background-overlay {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at 50% -20%, #1e3a8a 0%, transparent 60%),
+        radial-gradient(circle at -10% 100%, #164e63 0%, transparent 40%);
+    opacity: 0.5;
+    z-index: -1;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 900px;
+    z-index: 1;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+header h1 {
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    letter-spacing: 0.3rem;
+    color: var(--it-cyan);
+    margin-bottom: 0.5rem;
+    font-weight: 400;
+}
+
+header h2 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    background: linear-gradient(to right, #fff, var(--it-blue));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.date-display {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.phase {
+    transition: all 0.5s ease;
+}
+
+.hidden {
+    display: none;
+}
+
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 2.5rem;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+.center {
+    text-align: center;
+}
+
+h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: var(--it-cyan);
+}
+
+/* Countdown Styles */
+.countdown-container {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin: 2rem 0;
+}
+
+.countdown-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.countdown-item span {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: white;
+}
+
+.countdown-item label {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+}
+
+/* Candidates Grid */
+.intro-text {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.candidates-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+}
+
+.candidate-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    padding: 1.5rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.candidate-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--it-cyan);
+    box-shadow: 0 10px 20px rgba(6, 182, 212, 0.1);
+}
+
+.candidate-card .avatar {
+    width: 60px;
+    height: 60px;
+    background: var(--it-blue-dark);
+    color: var(--it-cyan);
+    border-radius: 50%;
+    margin: 0 auto 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: 800;
+}
+
+.candidate-card h4 {
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+}
+
+.vote-btn {
+    width: 100%;
+    padding: 0.6rem;
+    background: var(--it-blue-dark);
+    color: white;
+    border: 1px solid var(--it-blue);
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.vote-btn:hover {
+    background: var(--it-blue);
+}
+
+/* Results Styles */
+.winner-announcement {
+    text-align: center;
+    margin-bottom: 2rem;
+    border: 2px solid var(--winner-gold);
+}
+
+#winner-name {
+    font-size: 3rem;
+    font-weight: 800;
+    color: var(--winner-gold);
+    margin: 1rem 0;
+}
+
+.results-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.result-row {
+    margin-bottom: 1rem;
+}
+
+.result-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.4rem;
+    font-size: 0.9rem;
+}
+
+.progress-bar-bg {
+    width: 100%;
+    height: 10px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(to right, var(--it-blue-dark), var(--it-cyan));
+    width: 0%;
+    transition: width 1s cubic-bezier(0.1, 0.5, 0.1, 1);
+}
+
+.hint {
+    margin-top: 2rem;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+footer {
+    text-align: center;
+    margin-top: 4rem;
+    padding: 2rem 0;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+}
+
+@media (max-width: 600px) {
+    .candidates-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    header h2 {
+        font-size: 1.8rem;
+    }
+
+    #winner-name {
+        font-size: 2rem;
+    }
+}
